@@ -20,7 +20,7 @@ What GoHighLevel does with a field you leave out is not documented. So read the 
 - **New status:** only `appointmentStatus`.
 - Leave out `address`: sending it can turn the meeting place into a custom address. If the visit has a place or a video link, check that it is still there after the change.
 
-Cancelling is a status, not a deletion: the appointment stays in the history. Deleting appointments is not part of this plugin.
+Cancelling is a status, not a deletion: the appointment stays in the history. If they still want it deleted, go on with [more GoHighLevel tools](../skills/more-gohighlevel-tools/SKILL.md).
 
 ## Times
 

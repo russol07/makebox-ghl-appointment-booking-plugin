@@ -2,7 +2,7 @@
 
 Exact names on the MakeBox server. `*` marks a required field. For reading, send only the fields you need. For a tool that updates a record, read the record first; what to send and what to leave out stands at each tool and in the skill. Where neither says what to leave out, send back every value you read.
 
-If a name is missing on the server, look for the same function with `search_api_catalog`. Do not guess a name and do not use the catalog for other work. Never delete a location and never buy a phone number.
+If a name is missing on the server, look for the same function with `search_api_catalog`. Do not guess a name. The connection has many more tools: for work in another area use the skill `more-gohighlevel-tools`. Never delete a location and never buy a phone number.
 
 ## Read
 
@@ -103,7 +103,7 @@ Each also needs `confirmation` with its own exact name. See [before any change](
 - In `body`: `title`, `calendarId*`, `locationId*`, `startTime`, `endTime`
 - Never send `assignedUserId`. A block of one person is not changed from here.
 
-**`ghl_calendars_delete_deleteevent_581c6bfe`**: remove one block, never an appointment; send an empty `body`
+**`ghl_calendars_delete_deleteevent_581c6bfe`**: remove one block; these steps cancel visits, they do not delete them; send an empty `body`
 
 - `eventId*`
 - `body*` object

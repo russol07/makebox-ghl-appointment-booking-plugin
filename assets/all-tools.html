@@ -1,0 +1,483 @@
+<!doctype html>
+<meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>All GoHighLevel areas</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #0f766e;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#0f766e, #2dd4bf);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  #f {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  #f button {
+    font-size: 14px;
+    padding: 0 14px;
+  }
+  #fi {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 0 14px;
+    font:
+      16px system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  #li h2 {
+    margin: 22px 0 8px;
+  }
+  .g {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 10px;
+  }
+  .c {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .c h3 {
+    font-size: 15px;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    align-items: baseline;
+  }
+  .c h3 span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--d);
+  }
+  .c button {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--soft);
+    border-radius: 12px 12px 12px 4px;
+    line-height: 1.4;
+  }
+  .c .m {
+    margin-bottom: 8px;
+  }
+  @media (max-width: 520px) {
+    .c .m {
+      display: none;
+    }
+    .c {
+      padding: 12px;
+    }
+    #li h2 {
+      margin-top: 18px;
+    }
+  }
+</style>
+<main>
+  <h1 id="ti"></h1>
+  <p class="m" id="su"></p>
+  <input id="fi" type="search" />
+  <div id="f" role="group"></div>
+  <div id="li" aria-live="polite"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "title": "What Claude can do in your GoHighLevel",
+      "summary":
+        "Tap a request to put it in the chat. All of this runs on one MakeBox account and plan. Some areas need a feature or a permission in GoHighLevel.",
+      "groups": [
+        {
+          "name": "Leads and conversations",
+          "items": [
+            {
+              "name": "Lead Follow-Up",
+              "line": "See who is waiting for an answer and send ready replies.",
+              "ask": "Who is waiting for my answer right now?",
+              "here": false
+            },
+            {
+              "name": "Conversations & SMS",
+              "line": "Read whole threads, answer by SMS or email, leave team comments.",
+              "ask": "Summarize my last conversation and suggest a reply.",
+              "here": false
+            },
+            {
+              "name": "Contact Manager",
+              "line": "Find people, spot duplicates, fill empty fields, change tags.",
+              "ask": "Find contacts with no phone number.",
+              "here": false
+            },
+            {
+              "name": "Call Review",
+              "line": "Summaries of calls, promises made, missed calls to return.",
+              "ask": "What was promised in today's calls?",
+              "here": false
+            },
+            {
+              "name": "Forms & Surveys",
+              "line": "Who filled in your forms, what they said, who is ready to buy.",
+              "ask": "Who filled in the quote form this week?",
+              "here": false
+            }
+          ]
+        },
+        {
+          "name": "Calendar and sales",
+          "items": [
+            {
+              "name": "Appointment Booking",
+              "line": "Free times, bookings, moves, no-shows, time off.",
+              "ask": "What is free on Thursday afternoon?",
+              "here": true
+            },
+            {
+              "name": "Sales Pipeline",
+              "line": "Your deals on a board, what is stuck and what to do next.",
+              "ask": "Which deals are stuck?",
+              "here": false
+            },
+            {
+              "name": "Task Manager",
+              "line": "A plan for today, overdue tasks, new tasks from plain words.",
+              "ask": "What is overdue on my task list?",
+              "here": false
+            },
+            {
+              "name": "Estimates & Proposals",
+              "line": "Write estimates with your prices, send them, see who accepted.",
+              "ask": "Write an estimate for a kitchen remodel.",
+              "here": false
+            },
+            {
+              "name": "Invoices & Payments",
+              "line": "Who owes you, invoices, reminders, recurring bills.",
+              "ask": "Who has not paid yet?",
+              "here": false
+            }
+          ]
+        },
+        {
+          "name": "Marketing",
+          "items": [
+            {
+              "name": "Email Marketing",
+              "line": "Write, preview and schedule newsletters, then see results.",
+              "ask": "Write a newsletter about our holiday hours.",
+              "here": false
+            },
+            {
+              "name": "Social Planner",
+              "line": "Plan posts, get texts for each network, schedule them.",
+              "ask": "Plan next week's posts.",
+              "here": false
+            },
+            {
+              "name": "Blog Writer",
+              "line": "Topics, complete articles, drafts in your blog.",
+              "ask": "Give me five blog topics from customer questions.",
+              "here": false
+            },
+            {
+              "name": "Ads Manager",
+              "line": "What ads cost and bring, wasted spend, campaign drafts.",
+              "ask": "Which campaign spends money without leads?",
+              "here": false
+            },
+            {
+              "name": "Affiliate Manager",
+              "line": "What each affiliate brought, commissions, payouts.",
+              "ask": "Which affiliates brought sales this month?",
+              "here": false
+            },
+            {
+              "name": "Brand Voice",
+              "line": "Save how your business sounds and check texts against it.",
+              "ask": "Rewrite this text so it sounds like us.",
+              "here": false
+            }
+          ]
+        },
+        {
+          "name": "AI and automation",
+          "items": [
+            {
+              "name": "Workflow Builder",
+              "line": "What your automations do, mistakes, new drafts.",
+              "ask": "Explain what my automations do.",
+              "here": false
+            },
+            {
+              "name": "AI Agents",
+              "line": "Set up chat and phone agents and check their answers.",
+              "ask": "Which AI agents are switched on?",
+              "here": false
+            },
+            {
+              "name": "Knowledge Base",
+              "line": "Keep the facts your AI agents use correct.",
+              "ask": "Which customer questions have no answer yet?",
+              "here": false
+            },
+            {
+              "name": "Chat Widget",
+              "line": "Texts, colors and setup of the chat on your site.",
+              "ask": "Write a better greeting for my website chat.",
+              "here": false
+            }
+          ]
+        },
+        {
+          "name": "Products and courses",
+          "items": [
+            {
+              "name": "Online Store",
+              "line": "Stock, prices, orders, coupons, reviews.",
+              "ask": "What is low in stock?",
+              "here": false
+            },
+            {
+              "name": "Course Builder",
+              "line": "Plan a course, write lessons and quizzes, see progress.",
+              "ask": "Plan a six lesson course about dog training.",
+              "here": false
+            }
+          ]
+        },
+        {
+          "name": "Setup and reports",
+          "items": [
+            {
+              "name": "Custom Fields",
+              "line": "Tidy fields, values and tags in your location.",
+              "ask": "Which custom fields are empty or doubled?",
+              "here": false
+            },
+            {
+              "name": "Custom Objects",
+              "line": "Own records such as pets, vehicles or properties, and companies.",
+              "ask": "Add a record for a new property.",
+              "here": false
+            },
+            {
+              "name": "Agency Report",
+              "line": "One location turned into a clear report for the client.",
+              "ask": "Make last month's report for this client.",
+              "here": false
+            }
+          ]
+        }
+      ],
+      "labels": {
+        "next": "Ask next",
+        "note": "Nothing in your CRM changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "find": "Search: invoice, calendar, ads",
+        "all": "All",
+        "here": "ready steps in this plugin",
+        "none": "Nothing found. Ask in the chat in your own words."
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("#cp");
+        if (!a) {
+          a = el("textarea");
+          a.id = "cp";
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels;
+    let cur = "";
+    $("#ti").textContent = D.title;
+    $("#su").textContent = D.summary;
+    const q = $("#fi");
+    q.placeholder = L.find;
+    q.setAttribute("aria-label", L.find);
+    const draw = () => {
+      const w = q.value.trim().toLowerCase(),
+        box = $("#li");
+      box.textContent = "";
+      let k = 0;
+      D.groups.forEach((g) => {
+        if (cur && cur !== g.name) return;
+        const I = g.items.filter(
+          (i) => !w || (i.name + " " + i.line + " " + i.ask).toLowerCase().includes(w)
+        );
+        if (!I.length) return;
+        k += I.length;
+        const r = el("div", "g");
+        I.forEach((i) => {
+          const c = el("div", "c"),
+            h = el("h3", "", i.name);
+          if (i.here) h.append(el("span", "", L.here));
+          c.append(
+            h,
+            el("p", "m", i.line),
+            btn(i.ask, () => send(i.ask))
+          );
+          r.append(c);
+        });
+        box.append(el("h2", "", g.name), r);
+      });
+      if (!k) box.append(el("p", "m", L.none));
+    };
+    const F = [["", L.all], ...D.groups.map((g) => [g.name, g.name])].map(([v, t]) => {
+      const b = btn(t, () => {
+        cur = v;
+        F.forEach((x) => x.setAttribute("aria-pressed", x === b));
+        draw();
+      });
+      b.setAttribute("aria-pressed", v === "");
+      $("#f").append(b);
+      return b;
+    });
+    q.oninput = draw;
+    draw();
+    $("#say").textContent = D.labels.note;
+  }
+</script>
