@@ -1,0 +1,32 @@
+{
+  "name": "makebox-ghl-appointment-booking",
+  "displayName": "Appointment Booking for GoHighLevel",
+  "version": "0.1.0",
+  "description": "See your GoHighLevel week, find free times, and book, move or cancel appointments after you approve. Also confirms tomorrow's visits, lists no-shows and blocks time off in your calendars.",
+  "author": {
+    "name": "MakeBox AI",
+    "email": "sales@makebox.ai",
+    "url": "https://makebox.ai"
+  },
+  "homepage": "https://mcp.makebox.ai/account/about.html",
+  "repository": "https://github.com/russol07/makebox-ghl-appointment-booking-plugin",
+  "license": "LicenseRef-MakeBox-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://mcp.makebox.ai/account/privacy-ghl.html",
+  "termsOfServiceUrl": "https://mcp.makebox.ai/account/terms-ghl.html",
+  "supportUrl": "https://mcp.makebox.ai/account/support-ghl.html",
+  "keywords": [
+    "gohighlevel calendar",
+    "ghl appointments",
+    "appointment booking",
+    "free time slots",
+    "reschedule appointment",
+    "no-show follow up",
+    "confirm appointments",
+    "block time off",
+    "gohighlevel",
+    "ghl",
+    "highlevel",
+    "makebox"
+  ]
+}

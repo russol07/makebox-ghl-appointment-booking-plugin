@@ -1,0 +1,662 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Appointment Booking</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #0f766e;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#0f766e, #2dd4bf);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  h2 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  main {
+    padding: 18px 16px;
+  }
+  .tb {
+    display: flex;
+    gap: 4px;
+    margin: 14px 0 0 44px;
+  }
+  .tb button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 0;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.25;
+    color: var(--mute);
+    border-color: transparent;
+  }
+  .tb button b {
+    display: block;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .tb button[aria-pressed="true"] b {
+    color: var(--d);
+  }
+  .g {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .hs,
+  .c {
+    position: relative;
+  }
+  .hs span {
+    position: absolute;
+    right: 2px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--mute);
+    transform: translateY(-50%);
+  }
+  .cs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .c {
+    border-radius: 8px;
+    background: repeating-linear-gradient(var(--line) 0 1px, var(--soft) 1px var(--h));
+  }
+  .e {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    min-height: 0;
+    padding: 3px 7px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .e span {
+    font-weight: 500;
+    font-size: 12px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .e b {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .visit {
+    background: light-dark(#0f766e, #115e59);
+    border-color: transparent;
+    color: #fff;
+  }
+  .wait {
+    background: var(--bg);
+    border: 2px solid var(--d);
+    color: var(--ink);
+  }
+  .free {
+    border: 1px dashed var(--d);
+    background: var(--bg);
+    color: var(--d);
+  }
+  .block {
+    cursor: default;
+    border-color: transparent;
+    color: var(--mute);
+    background: repeating-linear-gradient(135deg, var(--line) 0 5px, var(--soft) 5px 11px);
+  }
+  .block b {
+    background: var(--soft);
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .e[aria-pressed="true"] {
+    outline: 3px solid var(--ink);
+    outline-offset: -1px;
+    z-index: 1;
+  }
+  .bx {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .bx .r {
+    margin-top: 10px;
+  }
+  .ch {
+    min-width: 84px;
+    padding: 0 10px;
+  }
+  .ch[aria-pressed="true"] {
+    background: var(--d);
+    border-color: var(--d);
+    color: var(--bg);
+  }
+  @media (max-width: 600px) {
+    .tb {
+      margin-left: 0;
+    }
+    .c:not(.on) {
+      display: none;
+    }
+    .e {
+      font-size: 14px;
+    }
+  }
+</style>
+<main>
+  <h1 id="ti"></h1>
+  <p class="m" id="su"></p>
+  <div class="tb" id="tb"></div>
+  <div class="g">
+    <div class="hs" id="hs"></div>
+    <div class="cs" id="cs"></div>
+  </div>
+  <div class="bx" id="bx"></div>
+  <p class="m" id="pk" style="margin-top: 12px"></p>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "title": "Week of 11 January",
+      "summary": "11 visits, 3 not confirmed yet. Eastern time.",
+      "calendar": "Haircuts",
+      "calendarId": "cal1",
+      "customer": "Maya R.",
+      "minutes": 60,
+      "clock": 12,
+      "from": 9,
+      "to": 18,
+      "days": [
+        {
+          "date": "2027-01-11",
+          "name": "Mon",
+          "day": "11"
+        },
+        {
+          "date": "2027-01-12",
+          "name": "Tue",
+          "day": "12"
+        },
+        {
+          "date": "2027-01-13",
+          "name": "Wed",
+          "day": "13"
+        },
+        {
+          "date": "2027-01-14",
+          "name": "Thu",
+          "day": "14"
+        },
+        {
+          "date": "2027-01-15",
+          "name": "Fri",
+          "day": "15"
+        },
+        {
+          "date": "2027-01-16",
+          "name": "Sat",
+          "day": "16"
+        }
+      ],
+      "visits": [
+        {
+          "id": "a1",
+          "date": "2027-01-11",
+          "start": "09:00",
+          "end": "10:00",
+          "name": "Ivy T.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a2",
+          "date": "2027-01-11",
+          "start": "13:00",
+          "end": "14:00",
+          "name": "Jon P.",
+          "status": "new"
+        },
+        {
+          "id": "a3",
+          "date": "2027-01-11",
+          "start": "14:00",
+          "end": "15:00",
+          "name": "Lena K.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a4",
+          "date": "2027-01-12",
+          "start": "10:00",
+          "end": "11:00",
+          "name": "Sam O.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a5",
+          "date": "2027-01-12",
+          "start": "15:00",
+          "end": "16:30",
+          "name": "Rosa D.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a6",
+          "date": "2027-01-13",
+          "start": "09:00",
+          "end": "10:00",
+          "name": "Paul M.",
+          "status": "new"
+        },
+        {
+          "id": "a7",
+          "date": "2027-01-13",
+          "start": "11:00",
+          "end": "12:00",
+          "name": "Nina S.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a8",
+          "date": "2027-01-14",
+          "start": "12:00",
+          "end": "13:00",
+          "name": "Omar H.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a9",
+          "date": "2027-01-14",
+          "start": "16:00",
+          "end": "17:00",
+          "name": "Tess W.",
+          "status": "new"
+        },
+        {
+          "id": "a10",
+          "date": "2027-01-15",
+          "start": "09:00",
+          "end": "10:00",
+          "name": "Gus L.",
+          "status": "confirmed"
+        },
+        {
+          "id": "a11",
+          "date": "2027-01-16",
+          "start": "10:00",
+          "end": "11:00",
+          "name": "Ada N.",
+          "status": "confirmed"
+        }
+      ],
+      "blocks": [
+        {
+          "date": "2027-01-13",
+          "start": "13:00",
+          "end": "18:00",
+          "name": "Training"
+        },
+        {
+          "date": "2027-01-15",
+          "start": "12:00",
+          "end": "14:00",
+          "name": "Lunch"
+        }
+      ],
+      "free": {
+        "2027-01-11": ["10:00", "10:30", "11:00", "16:00", "17:00"],
+        "2027-01-12": ["11:00", "11:30", "12:00", "13:00", "17:00"],
+        "2027-01-13": [],
+        "2027-01-14": ["09:00", "09:30", "10:00", "10:30", "14:00", "14:30"],
+        "2027-01-15": ["10:00", "10:30", "14:00", "15:00", "16:00"],
+        "2027-01-16": ["11:00", "11:30", "12:00"]
+      },
+      "labels": {
+        "note": "Nothing in your CRM changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "free": "Free",
+        "confirmed": "confirmed",
+        "new": "not confirmed",
+        "pick": "Pick a start time",
+        "picked": "Picked",
+        "none": "Tap a free time in the calendar.",
+        "full": "No free time on this day.",
+        "for": "for",
+        "use": "Use this time",
+        "useMany": "Use these times",
+        "move": "Find another time",
+        "cancel": "Cancel this visit",
+        "visit": "Visit"
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("#cp");
+        if (!a) {
+          a = el("textarea");
+          a.id = "cp";
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels,
+      mi = (t) => +t.slice(0, 2) * 60 + +t.slice(3),
+      hm = (m) => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"),
+      tf = (m) => {
+        if (D.clock !== 12) return hm(m);
+        const h = Math.floor(m / 60),
+          q = m % 60;
+        return (h % 12 || 12) + (q ? ":" + String(q).padStart(2, "0") : "") + (h % 24 < 12 ? " am" : " pm");
+      },
+      rg = (a, b) => (D.clock === 12 && a < 720 === b < 720 ? tf(a).slice(0, -3) : tf(a)) + " - " + tf(b),
+      dn = (d) => {
+        const x = D.days.find((y) => y.date === d);
+        return x ? x.name + " " + x.day : d;
+      },
+      pick = [];
+    let k = null,
+      day = null;
+    const runs = {};
+    D.days.forEach((d) => {
+      runs[d.date] = [];
+      (D.free?.[d.date] || [])
+        .slice()
+        .sort()
+        .forEach((s) => {
+          const a = mi(s),
+            q = runs[d.date].at(-1);
+          q && a <= q.b
+            ? (q.s.push(s), (q.b = Math.max(q.b, a + D.minutes)))
+            : runs[d.date].push({ a, b: a + D.minutes, s: [s] });
+        });
+    });
+    const f0 = D.from * 60,
+      f1 = D.to * 60,
+      len = [
+        60,
+        D.minutes,
+        ...(D.visits || []).map((v) => mi(v.end) - mi(v.start)),
+        ...(D.blocks || []).map((v) => mi(v.end) - mi(v.start))
+      ],
+      H = Math.max(46, Math.min(92, Math.ceil((46 * 60) / Math.max(15, Math.min(...len)))));
+    $("#ti").textContent = D.title;
+    $("#su").textContent = D.summary;
+    $("#hs").style.height = $("#cs").style.height = ((f1 - f0) / 60) * H + "px";
+    $("#cs").style.setProperty("--h", H + "px");
+    for (let h = D.from; h <= D.to; h++) {
+      const s = el("span", "", tf(h * 60));
+      s.style.top = (h - D.from) * H + "px";
+      $("#hs").append(s);
+    }
+    const put = (c, a, b, cls, nm, sub, key) => {
+      a = Math.max(a, f0);
+      b = Math.min(b, f1);
+      if (b <= a) return;
+      const e = el(key ? "button" : "div", "e " + cls);
+      if (key) {
+        e.type = "button";
+        e.setAttribute("aria-pressed", k === key.k);
+        e.setAttribute("aria-label", dn(key.d) + ", " + rg(a, b) + ", " + nm + (sub ? ", " + sub : ""));
+        e.onclick = () => {
+          k = key.k;
+          day = key.d;
+          draw();
+          document.querySelector(".e[aria-pressed=true]")?.focus({ preventScroll: true });
+        };
+      }
+      e.style.top = ((a - f0) / 60) * H + 1 + "px";
+      e.style.height = ((b - a) / 60) * H - 2 + "px";
+      e.append(el("b", "", nm));
+      if (sub) e.append(el("span", "", sub));
+      c.append(e);
+    };
+    const say = (p) => dn(p.d) + " (" + p.d + "), " + rg(mi(p.s), mi(p.s) + D.minutes),
+      has = (d, s) => pick.findIndex((p) => p.d === d && p.s === s);
+    const go = btn(
+      "",
+      () =>
+        pick.length
+          ? send(
+              (pick.length > 1 ? L.useMany : L.use) +
+                ": " +
+                D.calendar +
+                " [" +
+                D.calendarId +
+                "]" +
+                (D.customer ? ", " + L.for + " " + D.customer : "") +
+                "\n" +
+                pick.map(say).join("\n")
+            )
+          : ($("#say").textContent = L.none),
+      1
+    );
+    const draw = () => {
+      $("#tb").replaceChildren(
+        ...D.days.map((d) => {
+          const b = el("button", "");
+          b.type = "button";
+          b.append(d.name, el("b", "", d.day));
+          b.setAttribute("aria-pressed", day === d.date);
+          b.onclick = () => {
+            day = d.date;
+            k = runs[day].length ? "f" + day + 0 : null;
+            draw();
+            [...$("#tb").children]
+              .find((x) => x.getAttribute("aria-pressed") === "true")
+              ?.focus({ preventScroll: true });
+          };
+          return b;
+        })
+      );
+      $("#cs").replaceChildren(
+        ...D.days.map((d) => {
+          const c = el("div", "c" + (d.date === day ? " on" : ""));
+          (D.blocks || [])
+            .filter((v) => v.date === d.date)
+            .forEach((v) => put(c, mi(v.start), mi(v.end), "block", v.name || "–"));
+          runs[d.date].forEach((r, i) =>
+            put(c, r.a, r.b, "free", L.free, rg(r.a, r.b), { k: "f" + d.date + i, d: d.date })
+          );
+          (D.visits || [])
+            .filter((v) => v.date === d.date)
+            .forEach((v) =>
+              put(
+                c,
+                mi(v.start),
+                mi(v.end),
+                v.status === "confirmed" ? "visit" : "wait",
+                v.name || L.visit,
+                L[v.status] || v.status,
+                { k: v.id, d: d.date }
+              )
+            );
+          return c;
+        })
+      );
+      const x = $("#bx"),
+        v = (D.visits || []).find((v) => v.id === k),
+        r = el("div", "r");
+      if (v) {
+        const t = v.name + ", " + dn(v.date) + " (" + v.date + "), " + tf(mi(v.start)) + " [" + v.id + "]";
+        r.append(
+          btn(L.move, () => send(L.move + ": " + t)),
+          btn(L.cancel, () => send(L.cancel + ": " + t))
+        );
+        x.replaceChildren(
+          el("h2", "", v.name || L.visit),
+          el("p", "m", dn(v.date) + " · " + rg(mi(v.start), mi(v.end)) + " · " + (L[v.status] || v.status)),
+          r
+        );
+      } else {
+        const q = runs[day]?.[+(k || "").slice(("f" + day).length)];
+        if (k && q) {
+          q.s.forEach((s) => {
+            const b = btn(tf(mi(s)), () => {
+              const i = has(day, s);
+              i < 0 ? pick.push({ d: day, s }) : pick.splice(i, 1);
+              draw();
+              [...document.querySelectorAll(".ch")]
+                .find((e) => e.textContent === tf(mi(s)))
+                ?.focus({ preventScroll: true });
+            });
+            b.classList.add("ch");
+            b.setAttribute("aria-pressed", has(day, s) >= 0);
+            r.append(b);
+          });
+          x.replaceChildren(el("h2", "", L.pick + ", " + dn(day)), r);
+        } else x.replaceChildren(el("p", "m", runs[day]?.length ? L.none : L.full));
+      }
+      $("#pk").textContent = pick.length
+        ? L.picked + ": " + pick.map((p) => dn(p.d) + " " + tf(mi(p.s))).join(", ")
+        : L.none;
+      go.textContent = pick.length > 1 ? L.useMany + " (" + pick.length + ")" : L.use;
+    };
+    day = (D.days.find((d) => runs[d.date].length) || D.days[0]).date;
+    k = runs[day].length ? "f" + day + 0 : null;
+    $("#act").append(go);
+    draw();
+    $("#say").textContent = D.labels.note;
+  }
+</script>
